@@ -26,7 +26,7 @@ endef
 ### Devices ###
 define Device/Default
 	PROFILES := Default
-	KERNEL = kernel-bin | gzip | append-dtb
+	KERNEL = kernel-bin | libdeflate-gzip | append-dtb
 	IMAGES := boot.img system.img
 	IMAGE/boot.img := append-kernel | aboot-img | append-metadata
 	IMAGE/system.img := append-rootfs | sparse-img | append-metadata
